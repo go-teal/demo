@@ -1,13 +1,13 @@
 {{ define "profile.yaml" }}
-    connection: 'test_pg'
-    materialization: 'table'  
+    connection: 'test_mysql'
+    materialization: 'table'
     persist_inputs: true
     is_data_framed: true
 {{ end }}
 
-SELECT 
-    encode(sha256( (wallet_address || currency)::bytea),'hex') as pk_id,    
-    id as address_id,
-    wallet_address as wallet_address,
+SELECT
+    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    id AS address_id,
+    wallet_address AS wallet_address,
     currency
- from {{ Ref "staging.addresses" }}
+FROM {{ Ref("staging.addresses") }}

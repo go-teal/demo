@@ -1,12 +1,10 @@
-{{define "profile.yaml"}}
+{{ define "profile.yaml" }}
     connection: 'default'
     materialization: 'table'
     persist_inputs: true
-{{end}}
+{{ end }}
 
-SELECT 
+SELECT
     address_id,
-    LENGTH(wallet_address)
-from {{ Ref "mart2.mart_addresses" }}
-
-
+    CHAR_LENGTH(wallet_address) AS address_len
+FROM {{ Ref("mart2.mart_addresses") }}

@@ -1,17 +1,16 @@
 version: '1.0.0'
 name: 'demo'
 connection: 'default'
-models: 
+models:
   stages:
     - name: staging
-    - name: dds  
+    - name: dds
       models:
-        - name: dds.fact_transactions
+        - name: fact_transactions
           tests:
             - name: dds.test_transactions
-        - name: dds.dim_addresses
+        - name: dim_addresses
           tests:
             - name: root.test_dim_addresses_unique
     - name: mart
     - name: mart2
-    

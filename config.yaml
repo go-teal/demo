@@ -2,17 +2,22 @@ version: '1.0.0'
 module: github.com/go-teal/demo
 connections:
   - name: default
-    type: duckdb
-    config:
-      path: ./store/db_file.duckdb            
-      extensions:
-        - postgres
-        - httpfs         
-  - name: test_pg
-    type: postgres
+    type: mysql
     config:
       host: 127.0.0.1
-      port: 5432
-      user: postgres
-      password: "hLH1i9mcAX"
-      database: teal
+      port: 13307
+      user: root
+      password: "tealpass"
+      database: teal_demo
+      db_sslnmode: disable
+      pool_max_conns: 8
+  - name: test_mysql
+    type: mysql
+    config:
+      host: 127.0.0.1
+      port: 13307
+      user: root
+      password: "tealpass"
+      database: teal_demo_mart
+      db_sslnmode: disable
+      pool_max_conns: 4

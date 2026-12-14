@@ -1,25 +1,24 @@
 {{ define "profile.yaml" }}
     connection: 'default'
-    materialization: 'incremental'  
+    materialization: 'incremental'
 {{ end }}
 
-with source as (
-    select 
-        sha256( t.tx_hash || t.currency || t.wallet_address || t.tx_index) as pk_id,
-        t.amount::HUGEINT as amount,
-        t.tx_created_on as tx_created_on,
-        date_trunc('day',  t.tx_created_on) as tx_date,
-        date_trunc('hour', t.tx_created_on) as tx_hour,
-        t.tx_hash as tx_hash,
-        sha256(t.wallet_address || t.currency) as fk_address_id,        
-        t.tx_index as tx_index,
-    from {{ Ref "staging.transactions" }} as t
-    inner join {{ Ref "dds.dim_addresses"}} as a 
-        on a.wallet_address = t.wallet_address 
-        and  a.currency = t.currency 
+WITH source AS (
+    SELECT
+        SHA2(CONCAT(t.tx_hash, t.currency, t.wallet_address, CAST(t.tx_index AS CHAR)), 256) AS pk_id,
+        CAST(t.amount AS DECIMAL(38, 0)) AS amount,
+        t.tx_created_on AS tx_created_on,
+        DATE(t.tx_created_on) AS tx_date,
+        DATE_FORMAT(t.tx_created_on, '%Y-%m-%d %H:00:00') AS tx_hour,
+        t.tx_hash AS tx_hash,
+        SHA2(CONCAT(t.wallet_address, t.currency), 256) AS fk_address_id,
+        t.tx_index AS tx_index
+    FROM {{ Ref("staging.transactions") }} AS t
+    INNER JOIN {{ Ref("dds.dim_addresses") }} AS a
+        ON a.wallet_address = t.wallet_address
+        AND a.currency = t.currency
 )
-
-select 
+SELECT
     pk_id,
     amount,
     tx_created_on,
@@ -28,8 +27,7 @@ select
     tx_hash,
     fk_address_id,
     tx_index
- from source
-
- {{{- if IsIncremental }}}
-    where tx_date > (select max(tx_created_on) from {{ this }})
- {{{- end}}}
+FROM source
+{% if IsIncremental() %}
+WHERE tx_date > (SELECT COALESCE(MAX(tx_created_on), '1900-01-01') FROM {{ this() }})
+{% endif %}

@@ -1,0 +1,28 @@
+flowchart LR
+
+    subgraph staging
+        staging_addresses["staging.addresses<br/>(table)"]
+        staging_transactions["staging.transactions<br/>(table)"]
+        staging_wallets["staging.wallets<br/>(table)"]
+    end
+
+    subgraph dds
+        dds_dim_addresses["dds.dim_addresses<br/>(table)"]
+        dds_fact_transactions["dds.fact_transactions<br/>(incremental)"]
+    end
+
+    subgraph mart
+        mart_mart_address_len["mart.mart_address_len<br/>(table)"]
+        mart_mart_wallet_report["mart.mart_wallet_report<br/>(view)"]
+    end
+
+    subgraph mart2
+        mart2_mart_addresses["mart2.mart_addresses<br/>(table)"]
+    end
+
+    staging_addresses --> dds_dim_addresses
+    staging_addresses --> mart2_mart_addresses
+    staging_transactions --> dds_fact_transactions
+    dds_dim_addresses --> dds_fact_transactions
+    dds_fact_transactions --> mart_mart_wallet_report
+    mart2_mart_addresses --> mart_mart_address_len
