@@ -11,7 +11,7 @@ import (
 const RAW_SQL_MART_MART_ADDRESS_LEN = `
 SELECT
     address_id,
-    CHAR_LENGTH(wallet_address) AS address_len
+    lengthUTF8(coalesce(wallet_address, '')) AS address_len
 FROM tmp_mart2_mart_addresses
 `
 
@@ -20,14 +20,14 @@ const SQL_MART_MART_ADDRESS_LEN_CREATE_TABLE = `
 create table mart.mart_address_len
 as (SELECT
     address_id,
-    CHAR_LENGTH(wallet_address) AS address_len
+    lengthUTF8(coalesce(wallet_address, '')) AS address_len
 FROM tmp_mart2_mart_addresses);
 
 `
 const SQL_MART_MART_ADDRESS_LEN_INSERT = `
 insert into mart.mart_address_len ({{ ModelFields }}) (SELECT
     address_id,
-    CHAR_LENGTH(wallet_address) AS address_len
+    lengthUTF8(coalesce(wallet_address, '')) AS address_len
 FROM tmp_mart2_mart_addresses)
 `
 const SQL_MART_MART_ADDRESS_LEN_DROP_TABLE = `

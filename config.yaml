@@ -2,21 +2,21 @@ version: '1.0.0'
 module: github.com/go-teal/demo
 connections:
   - name: default
-    type: mysql
+    type: clickhouse
     config:
       host: 127.0.0.1
-      port: 13307
-      user: root
+      port: 19000
+      user: default
       password: "tealpass"
       database: teal_demo
       db_sslnmode: disable
       pool_max_conns: 8
-  - name: test_mysql
-    type: mysql
+  - name: test_clickhouse
+    type: clickhouse
     config:
       host: 127.0.0.1
-      port: 13307
-      user: root
+      port: 19000
+      user: default
       password: "tealpass"
       database: teal_demo_mart
       db_sslnmode: disable

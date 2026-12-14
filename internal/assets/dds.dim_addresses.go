@@ -10,7 +10,7 @@ import (
 
 const RAW_SQL_DDS_DIM_ADDRESSES = `
 SELECT
-    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    lower(hex(SHA256(concat(wallet_address, currency)))) AS pk_id,
     wallet_address AS wallet_address,
     currency
 FROM staging.addresses
@@ -21,7 +21,7 @@ FROM staging.addresses
 const SQL_DDS_DIM_ADDRESSES_CREATE_TABLE = `
 create table dds.dim_addresses
 as (SELECT
-    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    lower(hex(SHA256(concat(wallet_address, currency)))) AS pk_id,
     wallet_address AS wallet_address,
     currency
 FROM staging.addresses
@@ -30,7 +30,7 @@ FROM staging.addresses
 `
 const SQL_DDS_DIM_ADDRESSES_INSERT = `
 insert into dds.dim_addresses ({{ ModelFields }}) (SELECT
-    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    lower(hex(SHA256(concat(wallet_address, currency)))) AS pk_id,
     wallet_address AS wallet_address,
     currency
 FROM staging.addresses

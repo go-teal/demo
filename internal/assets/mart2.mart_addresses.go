@@ -10,7 +10,7 @@ import (
 
 const RAW_SQL_MART2_MART_ADDRESSES = `
 SELECT
-    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    lower(hex(SHA256(concat(coalesce(wallet_address, ''), coalesce(currency, ''))))) AS pk_id,
     id AS address_id,
     wallet_address AS wallet_address,
     currency
@@ -21,7 +21,7 @@ FROM tmp_staging_addresses
 const SQL_MART2_MART_ADDRESSES_CREATE_TABLE = `
 create table mart2.mart_addresses
 as (SELECT
-    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    lower(hex(SHA256(concat(coalesce(wallet_address, ''), coalesce(currency, ''))))) AS pk_id,
     id AS address_id,
     wallet_address AS wallet_address,
     currency
@@ -30,7 +30,7 @@ FROM tmp_staging_addresses);
 `
 const SQL_MART2_MART_ADDRESSES_INSERT = `
 insert into mart2.mart_addresses ({{ ModelFields }}) (SELECT
-    SHA2(CONCAT(wallet_address, currency), 256) AS pk_id,
+    lower(hex(SHA256(concat(coalesce(wallet_address, ''), coalesce(currency, ''))))) AS pk_id,
     id AS address_id,
     wallet_address AS wallet_address,
     currency
@@ -71,7 +71,7 @@ var mart2MartAddressesModelDescriptor = &models.SQLModelDescriptor{
 		Name: 				"mart_addresses",
 		Description: 		``,
 		Stage: 				"mart2",
-		Connection: 		"test_mysql",
+		Connection: 		"test_clickhouse",
 		Materialization: 	"table",
 		IsDataFramed: 		true,
 		PersistInputs: 		true,

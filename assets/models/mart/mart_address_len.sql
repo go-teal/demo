@@ -6,5 +6,5 @@
 
 SELECT
     address_id,
-    CHAR_LENGTH(wallet_address) AS address_len
+    lengthUTF8(coalesce(wallet_address, '')) AS address_len
 FROM {{ Ref("mart2.mart_addresses") }}

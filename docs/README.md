@@ -19,15 +19,15 @@ For more information about Teal, see the [Teal README](https://github.com/go-tea
 The project uses the following database connections:
 
 ### default
-- **Type**: mysql
+- **Type**: clickhouse
 - **Host**: 127.0.0.1
-- **Port**: 13307
+- **Port**: 19000
 - **Database**: teal_demo
 
-### test_mysql
-- **Type**: mysql
+### test_clickhouse
+- **Type**: clickhouse
 - **Host**: 127.0.0.1
-- **Port**: 13307
+- **Port**: 19000
 - **Database**: teal_demo_mart
 
 ## Data Models
@@ -74,7 +74,7 @@ The project contains data models organized by stages:
 ### mart2 Stage
 
 - **mart2.mart_addresses** (table)
-  - Connection: `test_mysql`
+  - Connection: `test_clickhouse`
   - Depends on: , `staging.addresses`
   - Used by: , `mart.mart_address_len`
 
@@ -100,7 +100,7 @@ mart/
 ├── mart.mart_wallet_report [default]
 
 mart2/
-├── mart2.mart_addresses [test_mysql]
+├── mart2.mart_addresses [test_clickhouse]
 ```
 
 ## Building and Running
